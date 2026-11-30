@@ -127,7 +127,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
@@ -139,7 +139,7 @@ jobs:
 
       - name: Receive verified public-synthetic measurement from isolated job
         if: env.TARGET == 'staging'
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: verified-pii-public-synthetic
           path: ${{ runner.temp }}/pii-eval-public
@@ -202,7 +202,7 @@ jobs:
       - name: Mint a read-only token for redact-secret
         id: product-token
         if: env.TARGET == 'staging'
-        uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           app-id: ${{ vars.BENCHMARKS_DISPATCH_APP_ID }}
           private-key: ${{ secrets.BENCHMARKS_DISPATCH_APP_PRIVATE_KEY }}
@@ -527,7 +527,7 @@ jobs:
           if [ "$AUTHORITY" = legacy ]; then test -s dist/results/run.json; else test -s dist/results/qualification-v1.json; fi
           echo "site root: $(find dist -type f | wc -l) files, $(du -sm dist | cut -f1) MB"
 
-      - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
         with:
           role-to-assume: ${{ vars.PUBLISHER_ROLE_ARN }}
           aws-region: us-east-1
